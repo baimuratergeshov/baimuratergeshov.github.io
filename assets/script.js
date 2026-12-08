@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
-  /* repli des sections longues, sur mobile */
+  /* repli des sections longues, sur mobile (et sur grand écran avec data-collapse-desktop) */
   (function () {
     var boxes = document.querySelectorAll('[data-collapse]');
     if (!boxes.length) return;
@@ -45,13 +45,14 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.className = 'collapse-btn';
       btn.setAttribute('aria-expanded', 'false');
       btn.setAttribute('aria-controls', box.id);
-      btn.textContent = 'Voir la suite';
+      var label = box.getAttribute('data-collapse-label') || 'Voir la suite';
+      btn.textContent = label;
       box.insertAdjacentElement('afterend', btn);
 
       btn.addEventListener('click', function () {
         var collapsed = box.classList.toggle('is-collapsed');
         btn.setAttribute('aria-expanded', String(!collapsed));
-        btn.textContent = collapsed ? 'Voir la suite' : 'Réduire';
+        btn.textContent = collapsed ? label : 'Réduire';
 
         /* si le haut du bloc est sorti de l'écran, on y revient */
         if (collapsed && box.getBoundingClientRect().top < 0) {
@@ -67,8 +68,11 @@ document.addEventListener('DOMContentLoaded', function () {
       if (btn && btn.classList.contains('collapse-btn')) btn.remove();
     }
 
+    // data-collapse-desktop : le bloc est aussi replié sur grand écran
     function sync() {
-      boxes.forEach(small.matches ? fold : unfold);
+      boxes.forEach(function (box) {
+        (small.matches || box.hasAttribute('data-collapse-desktop') ? fold : unfold)(box);
+      });
     }
 
     sync();

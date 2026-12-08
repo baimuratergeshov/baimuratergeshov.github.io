@@ -15,8 +15,13 @@
   <meta property="og:title" content="Baimurat Ergeshov, étudiant BTS SIO SLAM">
   <meta property="og:description"
     content="Applications web en PHP, JavaScript et Kotlin. Recherche un stage de 8 semaines, du 4 janvier au 26 février 2027.">
-  <meta property="og:image" content="https://baimuratergeshov.github.io/img/portfolio.webp">
+  <meta property="og:image" content="https://baimuratergeshov.github.io/img/apercu.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Page d'accueil du portfolio de Baimurat Ergeshov">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14141f">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f3f6">
 
   <link rel="preload" href="./assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/style.css">
@@ -109,101 +114,110 @@
           Pour chaque compétence, les projets où je l'ai utilisée.
         </p>
 
-        <dl class="rows">
-          <div>
-            <dt>PHP</dt>
-            <dd>
-              Adyl Plombier, Hôtel Chambord, MovieDB, Gestion des stagiaires, Passerelle Python / PHP
-              <span class="meta">Cinq projets, dont un en ligne.</span>
-            </dd>
+        <div class="skills-grid" data-collapse="30" data-collapse-desktop
+          data-collapse-label="Voir toutes les compétences">
+          <div class="skill-group">
+            <h3>Back-end</h3>
+            <dl class="skills">
+              <div>
+                <dt>PHP</dt>
+                <dd>
+                  Adyl Plombier, Hôtel Chambord, MovieDB, Gestion des stagiaires, Passerelle Python / PHP
+                  <span class="meta">Cinq projets, dont un en ligne.</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Kotlin et Spring Boot</dt>
+                <dd>
+                  DaVinci Bot
+                  <span class="meta">JPA, services, contrôleurs, Thymeleaf, MariaDB.</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Architecture MVC</dt>
+                <dd>
+                  Adyl Plombier, Gestion des stagiaires
+                  <span class="meta">Routeur, contrôleurs et vues séparés.</span>
+                </dd>
+              </div>
+              <div>
+                <dt>MySQL et SQL</dt>
+                <dd>
+                  Adyl Plombier, Hôtel Chambord, Gestion des stagiaires, Passerelle Python / PHP
+                  <span class="meta">Conception du schéma et CRUD complet.</span>
+                </dd>
+              </div>
+              <div>
+                <dt>API REST et JSON</dt>
+                <dd>
+                  MovieDB, DaVinci Bot, Passerelle Python / PHP
+                  <span class="meta">TMDb avec pagination ; Mistral, Gemini et Claude.</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Sécurité applicative</dt>
+                <dd>
+                  Adyl Plombier, DaVinci Bot
+                  <span class="meta">Requêtes préparées, CSRF, Spring Security, DOMPurify.</span>
+                </dd>
+              </div>
+            </dl>
           </div>
-          <div>
-            <dt>Architecture MVC</dt>
-            <dd>
-              Adyl Plombier, Gestion des stagiaires
-              <span class="meta">Routeur, contrôleurs et vues séparés, sur deux applications.</span>
-            </dd>
+          <div class="skills-side">
+            <div class="skill-group">
+              <h3>Front-end</h3>
+              <dl class="skills">
+                <div>
+                  <dt>JavaScript</dt>
+                  <dd>
+                    Adyl Plombier, Hôtel Chambord, DaVinci Bot, ce portfolio
+                    <span class="meta">Formulaires, rendu du Markdown, lecture vocale.</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>HTML, CSS, Bootstrap, Tailwind</dt>
+                  <dd>
+                    Tous les projets web
+                    <span class="meta">Responsive, contrastes et navigation clavier vérifiés.</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Référencement</dt>
+                  <dd>
+                    Adyl Plombier
+                    <span class="meta">Schema.org, plan du site, description par page.</span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <div class="skill-group">
+              <h3>Système et outils</h3>
+              <dl class="skills">
+                <div>
+                  <dt>Linux (Ubuntu)</dt>
+                  <dd>
+                    Serveur maison
+                    <span class="meta">Jellyfin sous Docker, Tailscale, kill switch iptables.</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Python</dt>
+                  <dd>
+                    Passerelle Python / PHP
+                    <span class="meta">Relit le fichier JSON écrit par une application PHP.</span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>Git, Figma, Photoshop</dt>
+                  <dd>
+                    Hôtel Chambord (Git en équipe), Adyl Plombier et DaVinci Bot (maquettes)
+                    <span class="meta">Maquettes validées avec le client avant de coder.</span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </div>
-          <div>
-            <dt>MySQL et SQL</dt>
-            <dd>
-              Adyl Plombier, Hôtel Chambord, Gestion des stagiaires, Passerelle Python / PHP
-              <span class="meta">Conception du schéma, puis CRUD complet sur les données.</span>
-            </dd>
-          </div>
-          <div>
-            <dt>JavaScript</dt>
-            <dd>
-              Adyl Plombier, Hôtel Chambord, DaVinci Bot, ce portfolio
-              <span class="meta">Interactions d'interface et validation de formulaires côté client.
-                Rendu du Markdown et lecture vocale des réponses sur DaVinci Bot.</span>
-            </dd>
-          </div>
-          <div>
-            <dt>API REST et JSON</dt>
-            <dd>
-              MovieDB, DaVinci Bot, Passerelle Python / PHP
-              <span class="meta">Consommation de l'API TMDb, pagination, gestion des réponses vides.
-                Appels aux API de Mistral, Gemini et Claude côté serveur.</span>
-            </dd>
-          </div>
-          <div>
-            <dt>HTML, CSS, Bootstrap, Tailwind</dt>
-            <dd>
-              Tous les projets web
-              <span class="meta">Adyl Plombier en Tailwind, les projets de cours en Bootstrap, ce
-                portfolio en CSS écrit à la main. Intégration responsive, contrastes et navigation
-                clavier vérifiés.</span>
-            </dd>
-          </div>
-          <div>
-            <dt>Sécurité applicative</dt>
-            <dd>
-              Adyl Plombier, DaVinci Bot
-              <span class="meta">Requêtes préparées, jeton anti-CSRF, échappement des sorties,
-                contrôle des fichiers déposés. Spring Security et nettoyage du HTML avec DOMPurify
-                sur DaVinci Bot.</span>
-            </dd>
-          </div>
-          <div>
-            <dt>Référencement</dt>
-            <dd>
-              Adyl Plombier
-              <span class="meta">Données structurées Schema.org, plan du site, balises de description
-                par page.</span>
-            </dd>
-          </div>
-          <div>
-            <dt>Linux (Ubuntu)</dt>
-            <dd>
-              Serveur maison
-              <span class="meta">Installation, Jellyfin sous Docker, accès distant par Tailscale,
-                kill switch en iptables.</span>
-            </dd>
-          </div>
-          <div>
-            <dt>Kotlin et Spring Boot</dt>
-            <dd>
-              DaVinci Bot
-              <span class="meta">Entités JPA, DAO, services et contrôleurs, vues Thymeleaf, base
-                MariaDB.</span>
-            </dd>
-          </div>
-          <div>
-            <dt>Python</dt>
-            <dd>
-              Passerelle Python / PHP
-              <span class="meta">Script qui relit le fichier JSON écrit par une application PHP.</span>
-            </dd>
-          </div>
-          <div>
-            <dt>Git, Figma, Photoshop</dt>
-            <dd>
-              Hôtel Chambord (Git en équipe), Adyl Plombier et DaVinci Bot (maquettes)
-              <span class="meta">Maquettes validées avec le client avant le développement.</span>
-            </dd>
-          </div>
-        </dl>
+        </div>
       </div>
     </section>
 
