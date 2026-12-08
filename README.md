@@ -17,6 +17,7 @@ Le CV est dans `CV_Baimurat_Ergeshov.pdf`.
 ## Les projets présentés
 
 - **Adyl Plombier** : site et espace d'administration d'un plombier d'urgence, en PHP MVC sans framework (stage)
+- **DaVinci Bot** : application de chat avec plusieurs modèles d'IA, en Kotlin et Spring Boot (cours)
 - **Hôtel Chambord** : gestion des salariés (CRUD) et site multi-pages d'un hôtel fictif
 - **MovieDB** : catalogue de films alimenté par l'API TMDb
 - **Gestion des stagiaires** : application PHP MVC de cours, j'y ai ajouté le tableau de bord

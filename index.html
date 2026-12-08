@@ -142,8 +142,9 @@
           <div>
             <dt>API REST et JSON</dt>
             <dd>
-              MovieDB, Passerelle Python / PHP
-              <span class="meta">Consommation de l'API TMDb, pagination, gestion des réponses vides.</span>
+              MovieDB, DaVinci Bot, Passerelle Python / PHP
+              <span class="meta">Consommation de l'API TMDb, pagination, gestion des réponses vides.
+                Appels aux API de Mistral, Gemini et Claude côté serveur.</span>
             </dd>
           </div>
           <div>
@@ -158,9 +159,10 @@
           <div>
             <dt>Sécurité applicative</dt>
             <dd>
-              Adyl Plombier
+              Adyl Plombier, DaVinci Bot
               <span class="meta">Requêtes préparées, jeton anti-CSRF, échappement des sorties,
-                contrôle des fichiers déposés.</span>
+                contrôle des fichiers déposés. Spring Security et nettoyage du HTML avec DOMPurify
+                sur DaVinci Bot.</span>
             </dd>
           </div>
           <div>
@@ -180,6 +182,14 @@
             </dd>
           </div>
           <div>
+            <dt>Kotlin et Spring Boot</dt>
+            <dd>
+              DaVinci Bot
+              <span class="meta">Entités JPA, DAO, services et contrôleurs, vues Thymeleaf, base
+                MariaDB.</span>
+            </dd>
+          </div>
+          <div>
             <dt>Python</dt>
             <dd>
               Passerelle Python / PHP
@@ -189,7 +199,7 @@
           <div>
             <dt>Git, Figma, Photoshop</dt>
             <dd>
-              Hôtel Chambord (Git en équipe), Adyl Plombier (maquettes)
+              Hôtel Chambord (Git en équipe), Adyl Plombier et DaVinci Bot (maquettes)
               <span class="meta">Maquettes validées avec le client avant le développement.</span>
             </dd>
           </div>
@@ -217,6 +227,19 @@
                 framework. Fait pendant mon stage de 1<sup>re</sup> année.
               </p>
               <p class="meta">PHP 8, MVC, MySQL, Tailwind, JavaScript · 2026 · Stage</p>
+            </div>
+          </li>
+
+          <li class="project">
+            <img class="project-thumb" src="./img/davinci_accueil.webp" alt="" loading="lazy" onerror="this.remove()">
+            <div>
+              <h3><button type="button" class="project-open" data-dialog="dlg-davinci"
+                  aria-haspopup="dialog"><span>DaVinci Bot</span></button></h3>
+              <p>
+                Application web de chat avec plusieurs modèles d'IA (Mistral, Gemini, Claude) pour le
+                lycée. Conversations enregistrées, connexion et administration des modèles.
+              </p>
+              <p class="meta">Kotlin, Spring Boot, Spring Security, MariaDB · 2026-2027 · Projet de cours</p>
             </div>
           </li>
 
@@ -389,6 +412,71 @@
         </a>
         <a class="btn" href="./stage.html">Lire le rapport de stage</a>
         <span class="meta">Code source privé, à la demande du client</span>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-davinci" class="modal" aria-labelledby="t-davinci">
+    <div class="modal-inner">
+      <button type="button" class="modal-close" data-close aria-label="Fermer la fiche projet">&#10005;</button>
+      <h2 id="t-davinci">DaVinci Bot</h2>
+      <p class="meta">Kotlin, Spring Boot, Spring Security, MariaDB, Thymeleaf · 2026-2027 · Projet de cours</p>
+
+      <div class="gallery">
+        <img src="./img/davinci_accueil.webp" alt="Accueil de DaVinci Bot : choix du modèle d'IA et suggestions de questions" onerror="imgFail(this)">
+        <img src="./img/davinci_joconde.webp" alt="Conversation sur La Joconde, avec une image de Wikimedia Commons dans la réponse" onerror="imgFail(this)">
+        <img src="./img/davinci_formules.webp" alt="Réponse sur le produit de deux matrices, avec les formules affichées par KaTeX" onerror="imgFail(this)">
+      </div>
+
+      <div class="modal-text">
+        <p>
+          Application web de chat pour le lycée Léonard de Vinci. L'utilisateur choisit un modèle
+          d'IA (Mistral, Gemini ou Claude) et discute avec lui. Les conversations et les messages
+          sont enregistrés en base, et chacun retrouve les siens après connexion.
+        </p>
+        <p>
+          Le projet suit un cahier des charges donné par le professeur, en trois sprints : analyse
+          et conception (cas d'utilisation, diagramme de classes, maquettes Figma), puis
+          l'application et le chat, puis la connexion et l'administration.
+        </p>
+
+        <h3>Plusieurs fournisseurs d'IA</h3>
+        <p>
+          Chaque fournisseur a sa propre classe, qui implémente une même interface
+          <code>IAService</code>. Une fabrique choisit la bonne classe selon le modèle de la
+          conversation. Ajouter un fournisseur revient à écrire une classe de plus, sans toucher au
+          contrôleur. Les appels aux API se font côté serveur, et les clés restent dans un fichier
+          de configuration qui n'est pas versionné.
+        </p>
+
+        <h3>Sécurité</h3>
+        <p>
+          Connexion avec <strong>Spring Security</strong>, mots de passe hachés avec bcrypt, rôles
+          utilisateur et administrateur. Une conversation n'est chargée que si elle appartient à
+          l'utilisateur connecté. Les réponses des modèles arrivent en Markdown : elles sont
+          converties en HTML puis nettoyées avec DOMPurify avant l'affichage, pour éviter
+          l'injection de scripts.
+        </p>
+
+        <h3>Ce que j'ai ajouté en plus du sujet</h3>
+        <p>
+          La lecture des réponses à voix haute avec Piper, un logiciel de synthèse vocale qui tourne
+          sur le serveur, avec un cache pour ne pas générer deux fois le même texte. L'affichage des
+          formules mathématiques avec KaTeX, et des images de Wikimedia Commons pour illustrer
+          certaines réponses. J'ai aussi écrit des tests pour les contrôleurs et pour la préparation
+          du texte lu.
+        </p>
+        <p>
+          C'est mon premier projet en Kotlin et avec Spring. Il m'a surtout appris à organiser une
+          application en couches (entités, DAO, services, contrôleurs) avec un framework, alors que
+          mes projets PHP étaient faits sans.
+        </p>
+      </div>
+
+      <div class="modal-actions btn-row">
+        <a class="btn" href="https://github.com/baimuratergeshov/DaVinci_Bot" target="_blank" rel="noopener">
+          Voir le code sur GitHub <span aria-hidden="true">&nearr;</span>
+        </a>
       </div>
     </div>
   </dialog>
